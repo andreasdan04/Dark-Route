@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dark Route</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <div id="joinPanel" class="join-panel">
+      <div class="brand">Dark Route</div>
+      <label>
+        Navn
+        <input id="nameInput" maxlength="18" value="Spiller">
+      </label>
+      <label>
+        Romkode
+        <input id="roomInput" maxlength="18" value="skog">
+      </label>
+      <label class="toggle-row">
+        <input id="horrorModeInput" type="checkbox">
+        Horror mode
+      </label>
+      <button id="joinButton">Start multiplayer</button>
+      <p>Maks 4 spillere. WASD for bevegelse, mus for a se deg rundt, E for oppgaver, F for lykt, Q for mat.</p>
+    </div>
+
+    <div id="hud" class="hud hidden">
+      <div class="topbar">
+        <div>
+          <span id="stageLabel">Walmart</span>
+          <span id="roomLabel">rom: skog</span>
+        </div>
+        <div id="statusLabel">Koble til...</div>
+      </div>
+
+      <div id="centerDot"></div>
+      <div id="interaction" class="interaction hidden"></div>
+
+      <div class="left-panel">
+        <h2>Oppgaver</h2>
+        <ul id="taskList"></ul>
+      </div>
+
+      <div class="right-panel">
+        <h2>Spillere</h2>
+        <div id="playerList"></div>
+        <h2>Inventory</h2>
+        <div id="inventoryList"></div>
+        <h2>Logg</h2>
+        <div id="eventLog"></div>
+      </div>
+
+      <div class="meters">
+        <div class="meter">
+          <span>Nerver</span>
+          <div><i id="nerveFill"></i></div>
+        </div>
+        <div class="meter">
+          <span>Lykt</span>
+          <div><i id="batteryFill"></i></div>
+        </div>
+        <div class="meter">
+          <span>Helse</span>
+          <div><i id="healthFill"></i></div>
+        </div>
+        <div class="meter">
+          <span>MP</span>
+          <div><i id="mpFill"></i></div>
+        </div>
+      </div>
+
+      <div id="hotbar" class="hotbar"></div>
+      <div class="keybar">T voice on · Hold V push-to-talk · C crouch · E interact · Left click attack · G throw · B bandage · Q food</div>
+      <div id="message" class="message hidden"></div>
+    </div>
+
+    <div id="winPanel" class="win-panel hidden">
+      <div class="brand">Bunker sikret</div>
+      <p>Dere kom dere gjennom butikken, skogen og bensinstasjonene.</p>
+      <button id="restartButton">Spill igjen</button>
+    </div>
+
+    <script type="module" src="/game.js"></script>
+  </body>
+</html>
